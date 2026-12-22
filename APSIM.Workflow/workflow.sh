@@ -15,8 +15,6 @@ function initialise {
 }
 
 function run_setup {
-  set -e
-  
   tar -xvf upload.tar.zst
 
   echo "Extracting password protected datasets..."
@@ -53,6 +51,10 @@ function run_setup {
   uom_winter_spring=./ApsimX/Tests/Validation/Wheat/UoM_WinterVsSpring
   7zz x $uom_winter_spring/Observed.zip -o$uom_winter_spring -p"$UOM_WINTER_SPRING_PASSWORD"
   unset UOM_WINTER_SPRING_PASSWORD
+
+  lincoln_2021_wheat=./ApsimX/Tests/Validation/Wheat/data/
+  7zz x $lincoln_2021_wheat/Lincoln2021.7z -o$lincoln_2021_wheat -p"$LINCOLN_2021_PASSWORD"
+  unset LINCOLN_2021_PASSWORD
 
 }
 

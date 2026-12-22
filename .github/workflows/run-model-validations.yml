@@ -27,16 +27,6 @@ jobs:
           fetch-depth: 1
           allow-unsafe-pr-checkout: true
 
-      - name: Check A.V.A is up
-        run: bash ./.github/workflows/scripts/ava-scripts/check-ava-health.sh
-
-      - name: Register pull request with validation API
-        env:
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
-          COMMIT: ${{ github.event.pull_request.head.sha }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: bash ./.github/workflows/scripts/ava-scripts/open-validation-record.sh
-
       - name: Setup .NET Core
         uses: actions/setup-dotnet@v6
         with:
@@ -56,12 +46,6 @@ jobs:
           AZURE_ENV_CONTENTS: ${{ secrets.AZURE_ENV_CONTENTS }}
         run: ./.github/workflows/scripts/split-large-files.sh
 
-      - name: Start validation process
-        env:
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
-          COMMIT: ${{ github.event.pull_request.head.sha }}
-        run: bash ./.github/workflows/scripts/ava-scripts/start-validation.sh
-
       - name: Create Azure Validation Jobs
         id: submit_azure_jobs
         env:
@@ -77,6 +61,7 @@ jobs:
           RICE_PASSWORD: ${{ secrets.RICE_PASSWORD }}
           THINZAR_RYEGRASS_PASSWORD: ${{ secrets.THINZAR_RYEGRASS_PASSWORD }}
           UOM_WINTER_SPRING_PASSWORD: ${{ secrets.UOM_WINTER_SPRING_PASSWORD }}
+          LINCOLN_2021_PASSWORD: ${{ secrets.LINCOLN_2021_PASSWORD }}
         run: ./.github/workflows/scripts/create-azure-jobs.sh 
 
       - name: Print workflow submit success summary markdown
